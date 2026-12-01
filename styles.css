@@ -1,0 +1,964 @@
+/* =====================================================================
+   PLUSONE EDITORIAL LANDING PAGE
+   Colors: #F02D75 (Pink), #CFFF04 (Lime), #FFFFFF (White), #000000 (Black)
+   Fonts:
+     - Headings: "Modak"
+     - Body: "Helvetica Neue"
+     - Footer Brand: "Special Gothic Expanded One"
+   ===================================================================== */
+
+:root {
+  --pink: #F02D75;
+  --lime: #CFFF04;
+  --white: #FFFFFF;
+  --black: #000000;
+  --font-heading: 'Modak', cursive;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-footer-brand: 'Special Gothic Expanded One', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--black);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--black);
+  background-color: var(--black);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* =====================================================================
+   LAYOUT & COLOR BANDS
+   ===================================================================== */
+.band {
+  width: 100%;
+  position: relative;
+}
+
+.band-pink {
+  background-color: var(--pink);
+  color: var(--black);
+}
+
+.band-white {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.band-lime {
+  background-color: var(--lime);
+  color: var(--black);
+}
+
+.band-black {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.text-white {
+  color: var(--white);
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-left: clamp(20px, 3.6vw, 56px);
+  padding-right: clamp(20px, 3.6vw, 56px);
+}
+
+.section-pad {
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+
+/* =====================================================================
+   TYPOGRAPHY
+   ===================================================================== */
+.modak-heading {
+  font-family: var(--font-heading);
+  font-weight: 400; /* Single-weight display font: never use faux bold */
+  letter-spacing: 0.005em;
+}
+
+.dot-pink {
+  color: var(--pink);
+}
+
+.dot-lime {
+  color: var(--lime);
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  font-size: clamp(46px, 9.2vw, 154px);
+  line-height: 0.86;
+  margin-bottom: 38px;
+}
+
+.section-copy {
+  max-width: 1060px;
+  font-size: 18px;
+  line-height: 1.44;
+  margin-bottom: 38px;
+}
+
+.section-copy p + p {
+  margin-top: 22px;
+}
+
+.section-copy-compact {
+  margin-bottom: 36px;
+}
+
+/* =====================================================================
+   SCROLL PROGRESS INDICATOR & MOTION TOKENS
+   ===================================================================== */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1100;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--lime);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 8px rgba(207, 255, 4, 0.5);
+}
+
+/* =====================================================================
+   BUTTONS (Framer-Motion Spring Physics)
+   ===================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  padding: 13px 28px;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.has-gsap .btn {
+  transition:
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.has-gsap .btn:hover,
+.has-gsap .btn:active {
+  transform: none;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 0.95em;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn:hover .arrow,
+.vibe-card:hover .arrow,
+.footer-made-for:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.btn-white-pill {
+  background-color: var(--white);
+  color: var(--black);
+  padding: 9px 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-lime-pill {
+  background-color: var(--lime);
+  color: var(--black);
+}
+
+.btn-outline-lime-pill {
+  background-color: transparent;
+  color: var(--lime);
+  border-color: var(--lime);
+  padding: 13px 32px;
+}
+
+.btn-outline-lime-pill:hover {
+  background-color: rgba(207, 255, 4, 0.12);
+}
+
+.btn-pink-pill {
+  background-color: var(--pink);
+  color: var(--white);
+  padding: 14px 44px;
+  font-size: 16px;
+}
+
+.btn-outline-pink-pill {
+  background-color: transparent;
+  color: var(--pink);
+  border-color: var(--pink);
+  padding: 14px 36px;
+  font-size: 16px;
+}
+
+.btn-outline-pink-pill:hover {
+  background-color: rgba(240, 45, 117, 0.08);
+}
+
+.btn-black-pill {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 16px 28px;
+  font-size: 16px;
+}
+
+.btn-full {
+  width: 100%;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  font-size: 16px;
+}
+
+/* =====================================================================
+   HERO SECTION
+   ===================================================================== */
+.hero-band {
+  padding-top: 26px;
+  padding-bottom: 0;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.brand-mark {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.025em;
+}
+
+.hero-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  color: var(--white);
+  font-size: clamp(68px, 14.5vw, 178px);
+  line-height: 0.88;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  max-width: 590px;
+  color: var(--white);
+  font-size: 17px;
+  line-height: 1.42;
+  margin-bottom: 34px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.hero-zoom-stage {
+  width: 100%;
+  height: 100vh;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: var(--pink);
+  overflow: hidden;
+}
+
+.hero-photo-frame {
+  width: 100%;
+  height: 100vh;
+  border-radius: 16px;
+  overflow: hidden;
+  transform: scale(0.93);
+  transform-origin: center top;
+  will-change: transform, border-radius;
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =====================================================================
+   SECTION 01: WHY PLUSONE EXISTS
+   ===================================================================== */
+.two-col-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  margin-bottom: 28px;
+}
+
+.photo-box {
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.photo-box-why {
+  aspect-ratio: 16 / 10.6;
+}
+
+.photo-box-why .photo-img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-caption-card:hover .photo-box-why .photo-img {
+  transform: scale(1.04);
+}
+
+.photo-caption {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--black);
+}
+
+.full-cta-wrap {
+  width: 100%;
+}
+
+/* =====================================================================
+   SECTION 02 & 04: 3-COLUMN NUMBERED STEPS
+   ===================================================================== */
+.three-col-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 56px;
+  margin-top: 18px;
+  margin-bottom: 58px;
+}
+
+.step-icon {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.step-number {
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.step-number-pink {
+  color: var(--pink);
+  margin-bottom: 16px;
+}
+
+.step-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--black);
+  margin: 14px 0 24px;
+}
+
+.step-rule-white {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.step-title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+.step-title-stacked {
+  font-size: 42px;
+  line-height: 1.02;
+  margin-bottom: 14px;
+}
+
+.step-desc {
+  font-size: 17.5px;
+  line-height: 1.38;
+  max-width: 340px;
+}
+
+.section-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.bottom-tagline {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+/* =====================================================================
+   SECTION 03: FIND YOUR VIBE (3x2 PHOTO GRID)
+   ===================================================================== */
+.vibe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  margin-bottom: 40px;
+}
+
+.vibe-card {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease;
+}
+
+.vibe-card:hover {
+  transform: translateY(-4px);
+}
+
+.vibe-photo {
+  width: 100%;
+  aspect-ratio: 4 / 4.7;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.vibe-card:hover .photo-img {
+  transform: scale(1.04);
+  transition: transform 0.35s ease;
+}
+
+.vibe-photo .photo-img {
+  transition: transform 0.35s ease;
+}
+
+.vibe-label {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--black);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =====================================================================
+   SECTION 05: BE THE PLUSONE
+   ===================================================================== */
+.wide-photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+
+.three-col-host {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  margin-bottom: 48px;
+}
+
+.host-step-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+
+/* =====================================================================
+   SECTION 06: YOUR NEXT CHAPTER
+   ===================================================================== */
+.wide-photo-ocean {
+  aspect-ratio: 16 / 7.5;
+  max-height: 62vh;
+  margin-bottom: 36px;
+}
+
+.chapter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.chapter-signature {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+/* =====================================================================
+   SECTION 08: FOOTER (#000000)
+   ===================================================================== */
+.footer-band {
+  padding-top: 64px;
+  padding-bottom: 36px;
+}
+
+.footer-heading {
+  margin-bottom: 24px;
+}
+
+.footer-subtext {
+  font-size: 17px;
+  color: var(--white);
+  margin-bottom: 48px;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  padding: 40px 0;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer-col-title {
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.footer-link,
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover,
+.footer-link-btn:hover {
+  color: var(--lime);
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 24px;
+  gap: 20px;
+}
+
+.footer-social-label {
+  font-size: 16px;
+  color: var(--white);
+}
+
+.footer-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.social-icon {
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.social-icon:hover {
+  color: var(--lime);
+  transform: translateY(-2px);
+}
+
+.footer-giant-wordmark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding: 20px 0 28px;
+  width: 100%;
+  user-select: none;
+}
+
+.footer-wordmark-text {
+  font-family: var(--font-footer-brand);
+  font-weight: 400;
+  color: var(--white);
+  font-size: clamp(42px, 14.8vw, 240px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.footer-square-dot {
+  display: inline-block;
+  width: clamp(12px, 2.5vw, 40px);
+  height: clamp(12px, 2.5vw, 40px);
+  background-color: var(--pink);
+  margin-left: clamp(4px, 0.6vw, 8px);
+  flex-shrink: 0;
+}
+
+.footer-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  gap: 16px;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-made-for {
+  font-size: 13px;
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.footer-made-for:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================================
+   INTERACTIVE MODAL (Matches Exact 4-Color System)
+   ===================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.82);
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--white);
+  color: var(--black);
+  border-radius: 20px;
+  border: 3px solid var(--black);
+  padding: 36px 32px;
+  position: relative;
+  box-shadow: 10px 10px 0 var(--pink);
+  transform: scale(0.9) translateY(22px);
+  opacity: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.26s ease;
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--black);
+  background-color: var(--lime);
+  color: var(--black);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pink);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 0.96;
+  margin-bottom: 14px;
+}
+
+.modal-desc {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-bottom: 22px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.modal-field input,
+.modal-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.modal-field input:focus,
+.modal-field select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--lime);
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.modal-list-item {
+  border: 1.5px solid var(--black);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background-color: var(--white);
+}
+
+.modal-list-item strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.modal-list-item span {
+  font-size: 14px;
+}
+
+.modal-success {
+  background-color: var(--lime);
+  border: 1.5px solid var(--black);
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================================== */
+@media (max-width: 860px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .three-col-steps,
+  .three-col-host {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .vibe-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+
+  .footer-links-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-zoom-stage {
+    height: 70vh;
+  }
+
+  .hero-photo-frame {
+    height: 70vh;
+    transform: scale(0.92);
+  }
+
+  .two-col-photos,
+  .vibe-grid,
+  .footer-links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions,
+  .chapter-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .chapter-actions .btn {
+    width: 100%;
+  }
+
+  .section-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.vibe-card {
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.vibe-card:hover {
+  transform: translateY(-6px);
+}
+
+.vibe-card .vibe-photo .photo-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .arrow,
+  .vibe-card,
+  .photo-box-why .photo-img,
+  .vibe-card .vibe-photo .photo-img,
+  .modal-backdrop,
+  .modal-dialog {
+    transition: none !important;
+  }
+}
